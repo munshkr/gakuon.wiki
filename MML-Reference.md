@@ -206,7 +206,7 @@ will be affected, and a sequence of commands follows.
 
 ### Entering notes
 
-##### `<note><sharp/flat><len>`
+##### `<note><sharp/flat><len>,<q>`
 
 - `<note>` is the musical note: (`c`, `d`, `e`, `f`, `g`, `a` or `b`)
 - `<sharp/flat>` specifies an accident (`+` or `-`), it raises or lowers the
@@ -214,9 +214,11 @@ will be affected, and a sequence of commands follows.
 - `<len>` (1 - 65536) is the length of the note. This number is the length of a
   measure *divided* by this number.  For example, a `c4` will play a quarter
   note C.
+- `<q>` (1 - 8) is the quantization length.
 
-If no length is given, a the length you specified with the `l<len>` command
-is assumed.
+If no length is given, the length you specified with the `l<len>` command
+is assumed.  Likewise, if no quantization length is given, length specified
+with `q<len>` command is used.
 
 ##### `r<len>`: Rests
 
