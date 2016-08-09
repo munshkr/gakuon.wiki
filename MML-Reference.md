@@ -18,6 +18,7 @@ bass {
 Usually parameter values are Integers or Sequences, unless otherwise stated
 (like in `adsr`).
 
+
 #### Sequence
 
 A Sequence is an ordered list of Integers or Range of Integers, each element
@@ -92,6 +93,7 @@ composing.
 Specify Attack rate, Decay rate, Sustain level and Release rate.  All values
 have a range of 0-15 (15 being the fastest rate / maximum level).
 
+
 #### Hard-Restart
 
 ##### `adsr_hr: [ <attack> <decay> <sustain> <release> ]`: ADSR for hard-restart
@@ -102,15 +104,18 @@ instrument and avoid the infamous ADSR bug from triggering.
 
 All values have a range of 0-15 (15 being the fastest rate / maximum level).
 
+
 ##### `hr_timer: <num>`: Hard-restart timer
 
 Specify the amount of frames for hard-restart before note triggering.
 Possible values are 0, 1, or 2 (default).
 
+
 ##### `hr_gate: hard/soft`: Hard-restart type
 
 Whether gate bit is also reset on hard-restart.
 Possible values are `hard` (default) or `soft`.
+
 
 #### Waveform
 
@@ -143,17 +148,20 @@ You can either use integer or symbols interchangeably, for example:
 
 This can be used to create arpeggios.
 
+
 ##### `p: <values>`: Pitch sequence
 
 *TODO*
 
 This can be used to create handcrafted vibrato effects.
 
+
 ##### `ap: <values>`: Absolute Pitch sequence
 
 *TODO*
 
 This is the same as `p` but using absolute values
+
 
 #### Filter
 
@@ -163,6 +171,7 @@ be enabled/disabled individually per channel.  Thus, applying a new filter on
 one channel will affect all other channels that have filtering enabled, while
 disabling filtering (by applying an instrument with parameter `ft: off`) will
 not affect other channels.
+
 
 ##### `ft: <type>`: Filter type
 
@@ -174,16 +183,19 @@ Enables or disables the filter, and specified the type of filter:
 - `bp`: Enable Band-Pass
 - `n`:  Enable Notch filter
 
+
 ##### `cf: <values>`: Filter cutoff frequency
 
 Specifies the cutoff frequency. `<values>` can be an Integer or a Sequence,
 and values have a valid range of 0-2047 (which corresponds to a frequency range
 of about 30-12000 Hz).
 
+
 ##### `res: <values>`: Filter resonance
 
 Specifies the filter resonance. `<values>` can be an Integer or a Sequence, and
 values have a valid range of 0-15.
+
 
 #### Pulse-Width Modulation (PWM)
 
@@ -220,6 +232,7 @@ If no length is given, the length you specified with the `l<len>` command
 is assumed.  Likewise, if no quantization length is given, length specified
 with `q<len>` command is used.
 
+
 ##### `r<len>`: Rests
 
 - `<len>` (1 - 65536) is the length of the note you'd like to rest. This number
@@ -252,6 +265,7 @@ By default, 120 bpm is used for all channels (`ABC t120`).
 
 By default, quarter notes is used (`ABC l4`).
 
+
 ##### `q<len>`: Quantize Note
 
 - `<len>` (1 - 8)
@@ -283,12 +297,14 @@ A c4^4
 A c2
 ```
 
+
 ### Octaves and More Notation
 
 ##### `o<num>`: Octave
 
 - `<num>` (0 - 7)
   Sets default octave for a channel.
+
 
 ##### `>`, `<`: Raise / Lower Octave
 
@@ -317,6 +333,7 @@ entered.
 
 Will loop the notation inside the [ ] `<num>` times.  By default `<num>` is 2.
 
+
 ##### `p<num>`: Pitch
 
 - `<num>` (-128 - 127)
@@ -325,6 +342,7 @@ Change pitch tone of the following sequence of notes. Useful for detuning or
 creating a chorus effect when used on another channel with a duplicate
 sequence of notes. 
 
+
 ##### `v<num>`: Set Master Volume
 
 - `<num>` (0 - 15)
@@ -332,6 +350,7 @@ sequence of notes.
 This will set the master volume to `<num>`. Note that there is only one global
 volume that affects all channels in the SID chip.  To get different loudness
 levels for specific channels you should use ADSR envelopes and/or filters.
+
 
 ##### `v+<num>`, `v-<num>`: Increase / Decrease Master Volume
 
@@ -404,13 +423,16 @@ song more difficult to work with!
 Include another MML document. `<filename>` is the path to that file, relative
 to the current file.
 
+
 ##### `#title <string>`
 
 `<string>` is the title of your tune.
 
+
 ##### `#author <string>`
 
 `<string>` is the name of the person who composed or arranged the tune.
+
 
 ##### `#released <string>`
 
@@ -420,6 +442,7 @@ The last 3 header directives set the Title, Author and Released fields in
 the final .SID file. For all of them, up to 32 characters is permitted.
 
 ***
+
 
 ## Comments
 
