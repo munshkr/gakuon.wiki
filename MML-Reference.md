@@ -282,6 +282,13 @@ the note is allowed to play.~~ (not implemented yet)
 
 With this, real note length is: `n - (n/8) * (8-q)`
 
+
+##### `Q<frames>`: Quantize Note in Frames
+
+Same as `q<len>` but in number of *frames*.  Useful when you want to cutoff a
+note more precisely than the values given by `q`.
+
+
 ##### `^`: Note tie
 
 Ties two of the same notes together, but you only need to tie lengths, note
